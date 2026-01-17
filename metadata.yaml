@@ -1,0 +1,5 @@
+name: astrbot_plugin_image_gen
+desc: AI 图片生成插件 - 支持 OpenAI DALL-E、Stable Diffusion WebUI、通用 REST API
+version: v0.1.0
+author: AstrBot
+repo: https://github.com/AstrBot/astrbot_plugin_image_gen

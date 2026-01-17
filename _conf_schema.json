@@ -1,0 +1,276 @@
+{
+  "api_type": {
+    "type": "string",
+    "description": "图片生成 API 类型",
+    "hint": "选择使用哪种 API 格式",
+    "default": "openai_dalle",
+    "options": ["openai_dalle", "openai_chat_image", "sd_webui", "generic"]
+  },
+  "api_key": {
+    "type": "string",
+    "description": "API 密钥",
+    "hint": "设置后会自动存储到 KV 存储并从配置中清除",
+    "default": ""
+  },
+  "store_api_key_in_kv": {
+    "type": "bool",
+    "description": "将 API 密钥存储到 KV 存储",
+    "hint": "启用后 api_key 会被移动到插件 KV 存储中，更安全",
+    "default": true
+  },
+  "request_timeout_sec": {
+    "type": "int",
+    "description": "请求超时秒数",
+    "hint": "HTTP 请求的总超时时间",
+    "default": 120
+  },
+  "rate_limit_per_minute": {
+    "type": "int",
+    "description": "每用户每分钟请求限制",
+    "hint": "设为 0 禁用限流",
+    "default": 6
+  },
+  "max_prompt_length": {
+    "type": "int",
+    "description": "最大 prompt 长度",
+    "hint": "设为 0 禁用长度限制",
+    "default": 500
+  },
+  "max_style_length": {
+    "type": "int",
+    "description": "最大风格提示长度",
+    "hint": "设为 0 禁用长度限制",
+    "default": 200
+  },
+  "max_negative_prompt_length": {
+    "type": "int",
+    "description": "最大负面提示词长度",
+    "hint": "设为 0 禁用长度限制",
+    "default": 500
+  },
+  "max_images": {
+    "type": "int",
+    "description": "每次请求最大图片数",
+    "hint": "单次生成的图片数量上限",
+    "default": 1
+  },
+  "min_image_dimension": {
+    "type": "int",
+    "description": "最小图片边长",
+    "hint": "设为 0 禁用最小限制",
+    "default": 64
+  },
+  "max_image_dimension": {
+    "type": "int",
+    "description": "最大图片边长",
+    "hint": "设为 0 禁用最大限制",
+    "default": 4096
+  },
+  "max_base64_bytes": {
+    "type": "int",
+    "description": "最大 base64 图片字节数",
+    "hint": "设为 0 禁用限制（默认 5MB）",
+    "default": 5242880
+  },
+  "max_json_bytes": {
+    "type": "int",
+    "description": "最大 JSON 响应字节数",
+    "hint": "设为 0 禁用限制（默认 20MB，Gemini 图片响应较大）",
+    "default": 20971520
+  },
+  "max_binary_bytes": {
+    "type": "int",
+    "description": "最大二进制响应字节数",
+    "hint": "设为 0 禁用限制（默认 10MB）",
+    "default": 10485760
+  },
+  "default_size": {
+    "type": "string",
+    "description": "默认图片尺寸",
+    "hint": "格式: 宽x高",
+    "default": "1024x1024"
+  },
+  "default_style": {
+    "type": "string",
+    "description": "默认风格提示",
+    "hint": "可选的风格参数（部分 API 支持）",
+    "default": ""
+  },
+  "default_img2img_prompt": {
+    "type": "string",
+    "description": "默认图生图提示词",
+    "hint": "当用户回复图片但未提供描述时使用",
+    "default": "根据这张图片生成一张类似风格的图"
+  },
+  "openai_base_url": {
+    "type": "string",
+    "description": "OpenAI 兼容 API 地址",
+    "hint": "支持 OpenAI 官方或兼容 API",
+    "default": "https://api.openai.com/v1"
+  },
+  "openai_api_path": {
+    "type": "string",
+    "description": "OpenAI DALL-E API 路径",
+    "hint": "DALL-E 图片生成端点路径",
+    "default": "/images/generations"
+  },
+  "openai_chat_api_path": {
+    "type": "string",
+    "description": "OpenAI Chat 图片生成 API 路径",
+    "hint": "Chat Completions 端点路径（用于 Gemini 等模型）",
+    "default": "/chat/completions"
+  },
+  "openai_model": {
+    "type": "string",
+    "description": "OpenAI 图片模型",
+    "hint": "例如: dall-e-3, dall-e-2",
+    "default": "dall-e-3"
+  },
+  "openai_response_format": {
+    "type": "string",
+    "description": "OpenAI 响应格式",
+    "hint": "auto 自动检测，url 返回链接，b64_json 返回 base64",
+    "default": "auto",
+    "options": ["auto", "url", "b64_json"]
+  },
+  "sd_webui_url": {
+    "type": "string",
+    "description": "Stable Diffusion WebUI API 地址",
+    "hint": "例如: http://127.0.0.1:7860/sdapi/v1/txt2img",
+    "default": "http://127.0.0.1:7860/sdapi/v1/txt2img"
+  },
+  "sd_negative_prompt": {
+    "type": "string",
+    "description": "SD 默认负面提示词",
+    "hint": "当用户未指定负面提示词时使用",
+    "default": ""
+  },
+  "sd_steps": {
+    "type": "int",
+    "description": "SD 采样步数",
+    "hint": "扩散步数，越高质量越好但越慢",
+    "default": 20
+  },
+  "sd_sampler_name": {
+    "type": "string",
+    "description": "SD 采样器",
+    "hint": "WebUI 中的采样器名称",
+    "default": "Euler"
+  },
+  "sd_cfg_scale": {
+    "type": "int",
+    "description": "SD CFG 比例",
+    "hint": "提示词引导强度",
+    "default": 7
+  },
+  "sd_seed": {
+    "type": "int",
+    "description": "SD 种子",
+    "hint": "使用 -1 表示随机",
+    "default": -1
+  },
+  "sd_enable_hr": {
+    "type": "bool",
+    "description": "SD 高分辨率修复",
+    "hint": "启用高分辨率修复（如支持）",
+    "default": false
+  },
+  "sd_hr_scale": {
+    "type": "int",
+    "description": "SD 高分辨率缩放",
+    "hint": "高分辨率修复的缩放倍数",
+    "default": 2
+  },
+  "sd_auth_header": {
+    "type": "string",
+    "description": "SD 认证头名称",
+    "hint": "可选的 API 认证头名称",
+    "default": ""
+  },
+  "sd_auth_prefix": {
+    "type": "string",
+    "description": "SD 认证前缀",
+    "hint": "API 密钥前缀（如 Bearer）",
+    "default": "Bearer"
+  },
+  "generic_url": {
+    "type": "string",
+    "description": "通用 API 地址",
+    "hint": "REST API 的完整 URL",
+    "default": ""
+  },
+  "generic_method": {
+    "type": "string",
+    "description": "通用 API HTTP 方法",
+    "hint": "请求使用的 HTTP 方法",
+    "default": "POST",
+    "options": ["GET", "POST", "PUT", "PATCH"]
+  },
+  "generic_headers_json": {
+    "type": "string",
+    "description": "通用 API 请求头 JSON",
+    "hint": "JSON 对象格式的请求头",
+    "default": "{\"Content-Type\": \"application/json\"}"
+  },
+  "generic_body_json": {
+    "type": "string",
+    "description": "通用 API 请求体模板",
+    "hint": "JSON 模板，可用 {prompt}, {size}, {style}, {negative_prompt}, {count} 占位符",
+    "default": "{\"prompt\": \"{prompt}\"}"
+  },
+  "generic_response_path": {
+    "type": "string",
+    "description": "通用 API 响应路径",
+    "hint": "例如: data[0].url 或 images[0]",
+    "default": "data[0].url"
+  },
+  "generic_response_type": {
+    "type": "string",
+    "description": "通用 API 响应类型",
+    "hint": "如何解析响应数据",
+    "default": "url",
+    "options": ["url", "base64", "file", "binary"]
+  },
+  "generic_auth_header": {
+    "type": "string",
+    "description": "通用 API 认证头",
+    "hint": "API 密钥的请求头名称，留空禁用",
+    "default": "Authorization"
+  },
+  "generic_auth_prefix": {
+    "type": "string",
+    "description": "通用 API 认证前缀",
+    "hint": "API 密钥前缀（如 Bearer）",
+    "default": "Bearer"
+  },
+  "allow_file_payload": {
+    "type": "bool",
+    "description": "允许 file 类型图片响应",
+    "hint": "启用后仅允许读取 allowed_file_root 目录下的文件",
+    "default": false
+  },
+  "allowed_file_root": {
+    "type": "string",
+    "description": "允许读取的本地文件根目录",
+    "hint": "仅在 allow_file_payload 为 true 时生效",
+    "default": ""
+  },
+  "allow_insecure_http": {
+    "type": "bool",
+    "description": "允许使用非 TLS 的 API 地址",
+    "hint": "默认仅允许 localhost/127.0.0.1 的 http",
+    "default": false
+  },
+  "allow_insecure_image_url": {
+    "type": "bool",
+    "description": "允许使用 http 图片 URL",
+    "hint": "默认仅允许 localhost/127.0.0.1 的 http",
+    "default": false
+  },
+  "trust_env": {
+    "type": "bool",
+    "description": "使用系统代理设置",
+    "hint": "启用后允许 aiohttp 使用系统代理",
+    "default": false
+  }
+}
